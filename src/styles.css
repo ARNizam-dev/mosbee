@@ -67,3 +67,41 @@ body{background:linear-gradient(180deg,#fff,var(--bg) 500px)}
 footer small button:not(.btn){display:inline;margin-left:18px}
 .totop{position:fixed;right:20px;bottom:20px;z-index:6;width:44px;height:44px;border-radius:50%;background:var(--gold);box-shadow:var(--shadow);font-weight:800}
 @media(max-width:600px){.suite>:not(.mini,.cube){max-width:none}.mini,.cube{display:none}}
+
+/* vertical scrolling only */
+html,body{overflow-x:clip}
+body{font-size:16px}main{max-width:1240px;padding:0 28px}section{padding:48px 0}
+h2{font-size:clamp(28px,3.2vw,40px);font-weight:800}
+.hero{padding-top:36px}.hero h1{background:linear-gradient(100deg,var(--navy) 35%,#3b55d9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero>p{font-size:17px}
+.btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px #ffc91e66}
+.strip{background:var(--navy);color:#fff;border-radius:18px;padding:22px 28px;margin-top:28px}.strip .ic{color:var(--gold)}
+.products{gap:18px}.card{border:1px solid #e6eafa;position:relative;overflow:hidden}
+.card::after{content:'';position:absolute;inset:auto 0 0;height:4px;background:linear-gradient(90deg,var(--gold),#4a6cff);scale:0 1;transform-origin:left;transition:scale .3s}.card:hover::after{scale:1 1}
+.card>span{background:#fff4cc;border-radius:14px;padding:10px}
+.products .card:nth-of-type(even)>span{background:#e4e9ff}
+#solutions{position:relative;isolation:isolate;color:#fff}#solutions::before{content:'';position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:linear-gradient(135deg,#0d1847,#2a3fa8)}
+#solutions .choice{color:var(--navy)}#solutions .dark{background:#ffffff14;color:#fff;border:1px solid #fff3}
+.group{transition:transform .25s}.plan{transition:transform .25s,box-shadow .25s}.plan:hover{transform:translateY(-6px);box-shadow:0 16px 30px #1b2a6b33}
+footer{margin-top:40px}
+/* sections slide up as you scroll */
+@supports (animation-timeline:view()){.strip,.suite,.products .card,.choice,.group{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+@keyframes rise{from{opacity:0;translate:0 40px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* home page in 4 layers */
+@media(min-width:961px){
+.hero,.products,#solutions,#pricing{min-height:calc(100svh - 80px)}
+/* 1: hero */
+.hero{display:flex;flex-direction:column;justify-content:center}.hero .row .btn{padding:15px 30px;font-size:18px}.stage{width:100%;margin-top:12px}.dash{min-height:430px}.graphs svg{height:180px}
+/* 2: products, cards stretch to fill the screen */
+.products{grid-auto-rows:minmax(280px,calc((100svh - 190px)/2));align-content:center}
+.card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.card>b{position:absolute;top:22px;right:22px}.card>span .ic{width:52px;height:52px}.card h3{font-size:24px;margin:18px 0 8px}.card p{font-size:17px}
+.suite{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.suite h2{font-size:52px}.suite ul{font-size:18px}
+/* 3: solutions */
+#solutions,#pricing{display:flex;flex-direction:column;justify-content:center}
+#solutions h2{font-size:52px}.choice{min-height:380px}.choice h3{font-size:30px}.choice p{font-size:19px;margin:14px 0 24px}.tile{font-size:64px;padding:26px 30px}
+/* 4: pricing */
+#pricing .plan{min-height:330px}.plan strong{font-size:32px}.plan ul{font-size:16px;line-height:2}.group h3{font-size:22px}
+.toggle{align-self:center}
+}
